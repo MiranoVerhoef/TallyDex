@@ -1,0 +1,13 @@
+services:
+  releases:
+    image: ghcr.io/miranoverhoef/tallydex-releases:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      REFRESH_SECONDS: "21600"
+      TCGDEX_DEV_URL: https://tcgdex.tallydex.nl/v2/en
+    volumes:
+      - calendar:/data
+volumes:
+  calendar:

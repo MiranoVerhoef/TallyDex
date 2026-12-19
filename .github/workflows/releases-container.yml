@@ -1,0 +1,44 @@
+name: Release calendar container
+on:
+  push:
+    branches: [main]
+    paths: ['releases/**', '.github/workflows/releases-container.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Test container
+        run: |
+          docker build -t tallydex-release-test releases
+          docker run --rm tallydex-release-test python -c "import service; assert service.match_catalog({'name':'Flowing Fists'}, [{'id':'me07','name':'Flowing Fists'}]) == 'me07'; assert service.feed()['schemaVersion']==1"
+          docker run -d --name tallydex-release-test -p 127.0.0.1:8080:8080 tallydex-release-test
+          for i in {1..15}; do
+            if curl -fsS http://127.0.0.1:8080/v1/releases; then exit 0; fi
+            sleep 2
+          done
+          docker logs tallydex-release-test
+          exit 1
+      - uses: docker/build-push-action@v6
+        with:
+          context: releases
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/miranoverhoef/tallydex-releases:latest
+            ghcr.io/miranoverhoef/tallydex-releases:${{ github.sha }}
+      - name: Verify image cannot be pulled anonymously
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' 'https://ghcr.io/token?service=ghcr.io&scope=repository:miranoverhoef/tallydex-releases:pull')
+          test "$code" = 401 || test "$code" = 403

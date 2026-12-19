@@ -1,0 +1,25 @@
+[
+  {
+    "id": "mega-evolution-flowing-fists",
+    "name": "Flowing Fists",
+    "seriesID": "me",
+    "kind": "expansion",
+    "releaseDate": "2027-02-06",
+    "sourceURL": "https://press.pokemon.com/en/products/Pokemon-TCG-Mega-EvolutionFlowing-Fists",
+    "aliases": ["Flowing Fists", "Mega Evolution Flowing Fists"],
+    "region": "Worldwide"
+  },
+  {
+    "id": "mcdonalds-2026",
+    "name": "McDonald's Collection 2026",
+    "seriesID": "me",
+    "kind": "promotion",
+    "releaseDate": "2026-11-10",
+    "endDate": "2026-12-14",
+    "region": "US",
+    "cardCount": 15,
+    "sourceURL": "https://www.pokemon.com/us/news/pokemon-happy-meals-return-to-mcdonalds-in-the-us",
+    "aliases": ["McDonald's Collection 2026", "McDonald's Pokémon Collection 2026", "McDonald's 2026"],
+    "artworkURL": "https://mcdn.pokemon.com/pokemon-prod/image/upload/c_limit,w_1920/f_auto/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/us/mcdonalds-169.png"
+  }
+]
