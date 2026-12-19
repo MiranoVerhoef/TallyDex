@@ -20,7 +20,11 @@ releases.tallydex.nl. Configure TLS on your proxy.
 
 - GET /v1/releases returns schemaVersion, updatedAt, source health, and releases.
   Each entry has a stable id, releaseDate (ISO date), region, sourceURL,
-  optional artworkURL and tcgdexSetID, status and catalogStatus.
+  optional artworkURL, previewImages and tcgdexSetID, status and catalogStatus.
+  Preview images include id, title, HTTPS URL and kind (card or product), from
+  official Pokémon article and press-image sources. Known previews are kept
+  when a source becomes unavailable. The image URLs point directly to the
+  publisher’s image servers.
   Responses support ETag and 304.
 - GET /health/live checks the process.
 - GET /health/ready checks whether a refresh has written a persistent calendar.

@@ -9,7 +9,7 @@ import threading
 import unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -24,8 +24,11 @@ APIS = [os.environ.get("TCGDEX_DEV_URL", "https://tcgdex.tallydex.nl/v2/en"),
 LOG = logging.getLogger("releases")
 
 
-def fetch(url):
-    request = Request(url, headers={"User-Agent": "TallyDexReleaseCalendar/1.0", "Accept": "*/*"})
+def fetch(url, data=None):
+    headers = {"User-Agent": "TallyDexReleaseCalendar/1.0", "Accept": "*/*"}
+    if data is not None or "/AjaxThumbnailFetch" in url:
+        headers["X-Requested-With"] = "XMLHttpRequest"
+    request = Request(url, data=data, headers=headers)
     with urlopen(request, timeout=20) as response:
         payload = response.read(8 * 1024 * 1024 + 1)
     if len(payload) > 8 * 1024 * 1024:
@@ -111,7 +114,68 @@ def parse_promo(page, url):
         result["endDate"] = parse_date(end[1])
     if image:
         result["artworkURL"] = image.get("content")
+    if previews := promo_card_previews(page):
+        result["previewImages"] = previews
     return result
+
+
+def promo_card_previews(page):
+    previews = {}
+    for image in page.select("img[src]"):
+        url = image["src"]
+        parts = urlsplit(url)
+        filename = parts.path.rsplit("/", 1)[-1]
+        if parts.scheme != "https" or parts.hostname != "mcdn.pokemon.com" or "/cards/" not in parts.path:
+            continue
+        match = re.fullmatch(r"[A-Za-z0-9]+_EN_(\d+)\.(?:png|jpg|webp)", filename, re.I)
+        if not match:
+            continue
+        number = int(match[1])
+        previews[number] = {"id": slug(filename.rsplit(".", 1)[0]), "title": f"Card {number}",
+                            "url": url, "kind": "card"}
+    return [previews[number] for number in sorted(previews)][:50]
+
+
+def press_image_previews(page, kind):
+    previews = []
+    for image in page.select("img.imagingThumb[data-src]"):
+        url = image["data-src"]
+        parts = urlsplit(url)
+        if parts.scheme != "https" or parts.hostname != "imguscdn.gamespress.com":
+            continue
+        filename = image.get("alt", "").rsplit(".", 1)[0]
+        if not filename or "logo" in filename.casefold():
+            continue
+        title = filename.split("—", 1)[-1].replace("_", " ")
+        previews.append({"id": image.get("data-fileguid") or slug(filename),
+                         "title": title, "url": url, "kind": kind})
+    return previews
+
+
+def press_previews(page, source_url):
+    match = re.search(r"fileTabs\.init\('(/en/Items/FetchTabContent\?[^']+)'", str(page))
+    if not match:
+        return []
+    endpoint = urljoin(source_url, match[1])
+    previews = {}
+    for tab in page.select("li[data-tab]"):
+        title = tab.get_text(" ", strip=True).lower()
+        kind = "product" if "product shot" in title else "card" if "card" in title else None
+        if not kind or "logo" in title:
+            continue
+        pane = page.find(id="pane-" + tab["data-tab"])
+        content = pane.select_one("[data-fct]") if pane else None
+        if not content:
+            continue
+        data = urlencode({"assetType": "FileCollection", "offset": 0,
+                          "fileCollectionTypeId": content["data-fct"]}).encode()
+        response = json.loads(fetch(endpoint, data))
+        listing = BeautifulSoup(response["html"], "html.parser")
+        for thumbnail in listing.select(".ph[data-x]")[:8]:
+            image_page = soup(urljoin(source_url, "/en/Files/AjaxThumbnailFetch") + "?" + thumbnail["data-x"])
+            for preview in press_image_previews(image_page, kind):
+                previews[preview["id"]] = preview
+    return list(previews.values())[:50]
 
 
 def discover_promos():
@@ -202,13 +266,30 @@ def refresh():
         else:
             entries[entry["id"]] = merge_release(entries.get(entry["id"], {}), entry)
     for entry in entries.values():
-        if not entry.get("artworkURL") and entry["sourceURL"].startswith("https://press.pokemon.com/"):
-            try:
-                image = soup(entry["sourceURL"]).select_one("img.productLogo")
-                if image and image.get("src"):
-                    entry["artworkURL"] = urljoin(entry["sourceURL"], image["src"])
-            except Exception as error:
-                LOG.warning("Artwork unavailable for %s: %s", entry["id"], error)
+        source_url = entry["sourceURL"]
+        release_date = dt.date.fromisoformat(entry["releaseDate"])
+        if release_date < today - dt.timedelta(days=120):
+            continue
+        if entry.get("tcgdexSetID") and release_date <= today and entry.get("artworkURL"):
+            continue
+        try:
+            if source_url.startswith("https://press.pokemon.com/"):
+                page = soup(source_url)
+                if not entry.get("artworkURL"):
+                    image = page.select_one("img.productLogo")
+                    if image and image.get("src"):
+                        entry["artworkURL"] = urljoin(source_url, image["src"])
+                previews = press_previews(page, source_url)
+            elif source_url.startswith("https://www.pokemon.com/") and entry["kind"] == "promotion":
+                previews = promo_card_previews(soup(source_url))
+            else:
+                continue
+            if previews:
+                combined = {image["id"]: image for image in entry.get("previewImages", [])}
+                combined.update({image["id"]: image for image in previews})
+                entry["previewImages"] = list(combined.values())[:50]
+        except Exception as error:
+            LOG.warning("Preview images unavailable for %s: %s", entry["id"], error)
     try:
         sets = catalog_sets()
         for entry in entries.values():

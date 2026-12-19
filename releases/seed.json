@@ -6,8 +6,49 @@
     "kind": "expansion",
     "releaseDate": "2027-02-06",
     "sourceURL": "https://press.pokemon.com/en/products/Pokemon-TCG-Mega-EvolutionFlowing-Fists",
-    "aliases": ["Flowing Fists", "Mega Evolution Flowing Fists"],
-    "region": "Worldwide"
+    "aliases": [
+      "Flowing Fists",
+      "Mega Evolution Flowing Fists"
+    ],
+    "region": "Worldwide",
+    "previewImages": [
+      {
+        "id": "860fa9ae-6484-412e-dbaf-f9014c76a4d7",
+        "title": "Flowing Fists Build and Battle Box",
+        "url": "https://imguscdn.gamespress.com/cdn/files/PokemonAmerica/2026/11/181532-e2f4fd65/Pokemon_TCG_Mega_Evolution—Flowing_Fists_Build_and_Battle_Box.png?w=240&mode=max&otf=y&quality=90&format=jpg&bgcolor=white&sky=5cf5e15cacdbe7c7ea2298341ed0dc7904bb30b31a59d6c3e75b4ff39f59eb1e",
+        "kind": "product"
+      },
+      {
+        "id": "26933214-92ec-f34b-e440-94d1d6caa759",
+        "title": "Flowing Fists Elite Trainer Box",
+        "url": "https://imguscdn.gamespress.com/cdn/files/PokemonAmerica/2026/11/181532-e2f4fd65/Pokemon_TCG_Mega_Evolution—Flowing_Fists_Elite_Trainer_Box.png?w=240&mode=max&otf=y&quality=90&format=jpg&bgcolor=white&sky=af060023f49e81082492a432b21e4111b8d9b041120ef1dbc0d5a7d2f91ec264",
+        "kind": "product"
+      },
+      {
+        "id": "72761fc8-93d5-a1ba-30d1-4e4e91ec2f15",
+        "title": "Flowing Fists Booster Wrap Mega Absol Z",
+        "url": "https://imguscdn.gamespress.com/cdn/files/PokemonAmerica/2026/11/181524-0769449c/Pokemon_TCG_Mega_Evolution—Flowing_Fists_Booster_Wrap_Mega_Absol_Z.png?w=240&mode=max&otf=y&quality=90&format=jpg&bgcolor=white&sky=8ab1f57d6b56296dda536a055cd1f6f8d8c9b2dc99de734a4b151846e8113375",
+        "kind": "product"
+      },
+      {
+        "id": "c9e8caaf-2dc1-455b-4941-bdf9fcc8f2b0",
+        "title": "Flowing Fists Booster Wrap Mega Garchomp Z",
+        "url": "https://imguscdn.gamespress.com/cdn/files/PokemonAmerica/2026/11/181524-0769449c/Pokemon_TCG_Mega_Evolution—Flowing_Fists_Booster_Wrap_Mega_Garchomp_Z.png?w=240&mode=max&otf=y&quality=90&format=jpg&bgcolor=white&sky=dd6089a73b27d00b631a9c0e3cfdb5ad05237dc3150a91f9e77813a237d3eb06",
+        "kind": "product"
+      },
+      {
+        "id": "c09cbad0-20b8-9ace-754e-281a5c16e54b",
+        "title": "Flowing Fists Booster Wrap Mega Glimmora",
+        "url": "https://imguscdn.gamespress.com/cdn/files/PokemonAmerica/2026/11/181524-0769449c/Pokemon_TCG_Mega_Evolution—Flowing_Fists_Booster_Wrap_Mega_Glimmora.png?w=240&mode=max&otf=y&quality=90&format=jpg&bgcolor=white&sky=bcbfe146b14c0de6bb3768823ecb3b49cbaec0b17f69117a3daa7bafdaef46eb",
+        "kind": "product"
+      },
+      {
+        "id": "9255d04c-5d94-6dd6-d917-51cb821f1604",
+        "title": "Flowing Fists Booster Wrap Mega Lucario Z",
+        "url": "https://imguscdn.gamespress.com/cdn/files/PokemonAmerica/2026/11/181524-0769449c/Pokemon_TCG_Mega_Evolution—Flowing_Fists_Booster_Wrap_Mega_Lucario_Z.png?w=240&mode=max&otf=y&quality=90&format=jpg&bgcolor=white&sky=93d86a0e2e0270fee5b5ed6f356bfcb08bb88c26c4b2f4ba7b81e0b3d03a5316",
+        "kind": "product"
+      }
+    ]
   },
   {
     "id": "mcdonalds-2026",
@@ -19,7 +60,103 @@
     "region": "US",
     "cardCount": 15,
     "sourceURL": "https://www.pokemon.com/us/news/pokemon-happy-meals-return-to-mcdonalds-in-the-us",
-    "aliases": ["McDonald's Collection 2026", "McDonald's Pokémon Collection 2026", "McDonald's 2026"],
-    "artworkURL": "https://mcdn.pokemon.com/pokemon-prod/image/upload/c_limit,w_1920/f_auto/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/us/mcdonalds-169.png"
+    "aliases": [
+      "McDonald's Collection 2026",
+      "McDonald's Pokémon Collection 2026",
+      "McDonald's 2026"
+    ],
+    "artworkURL": "https://mcdn.pokemon.com/pokemon-prod/image/upload/c_limit,w_1920/f_auto/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/us/mcdonalds-169.png",
+    "previewImages": [
+      {
+        "id": "m26-en-1",
+        "title": "Card 1",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_1.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-2",
+        "title": "Card 2",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_2.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-3",
+        "title": "Card 3",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_3.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-4",
+        "title": "Card 4",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_4.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-5",
+        "title": "Card 5",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_5.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-6",
+        "title": "Card 6",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_6.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-7",
+        "title": "Card 7",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_7.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-8",
+        "title": "Card 8",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_8.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-9",
+        "title": "Card 9",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_9.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-10",
+        "title": "Card 10",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_10.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-11",
+        "title": "Card 11",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_11.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-12",
+        "title": "Card 12",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_12.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-13",
+        "title": "Card 13",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_13.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-14",
+        "title": "Card 14",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_14.png",
+        "kind": "card"
+      },
+      {
+        "id": "m26-en-15",
+        "title": "Card 15",
+        "url": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/merchandise/tiles/2026/mcdonalds/cards/M26_EN_15.png",
+        "kind": "card"
+      }
+    ]
   }
 ]
