@@ -246,7 +246,8 @@ def atomic_save(path, document):
 def refresh():
     old = read_json(DATA / "calendar.json", {})
     entries = {item["id"]: item for item in old.get("releases", [])}
-    for seed in read_json(ROOT / "seed.json", []):
+    seeds = read_json(ROOT / "seed.json", [])
+    for seed in seeds:
         entries[seed["id"]] = merge_release(seed, entries.get(seed["id"], {}))
     status = {}
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -290,6 +291,16 @@ def refresh():
                 entry["previewImages"] = list(combined.values())[:50]
         except Exception as error:
             LOG.warning("Preview images unavailable for %s: %s", entry["id"], error)
+    for seed in seeds:
+        entry = entries.get(seed["id"])
+        if not entry:
+            continue
+        verified = {image["id"]: image for image in seed.get("previewImages", [])
+                    if image.get("kind") == "card" and image.get("number")}
+        for image in entry.get("previewImages", []):
+            if known := verified.get(image["id"]):
+                image["title"] = known["title"]
+                image["number"] = known["number"]
     try:
         sets = catalog_sets()
         for entry in entries.values():
